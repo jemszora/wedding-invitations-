@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ram &amp; Rani – Wedding Invitation</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- 1. DOOR INTRO (uses images/door.jpg, split into two halves) -->
+<div id="intro">
+  <video id="introVideo" playsinline webkit-playsinline preload="auto"></video>
+  <button id="openBtn" class="tap">TAP TO OPEN</button>
+  <button id="skipBtn" class="skip">Skip ▸</button>
+</div>
+
+<button id="musicBtn" class="music" aria-label="Mute or unmute music">🔇</button>
+<canvas id="sparkles"></canvas>
+
+<main id="site">
+  <!-- 2. WELCOME -->
+  <section class="hero" id="welcome">
+    <div class="hero-bg"><img id="heroImg" alt="Wedding couple"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt">
+      <p class="cin">॥ Shree Ganeshay Namah ॥</p>
+      <p class="cin small">Together with their families invite you to the wedding of</p>
+      <h1 class="script names"><span id="groom">Ram</span><i>&amp;</i><span id="bride">Rani</span></h1>
+      <p class="cin gold" id="dateText"></p>
+      <a href="#scratch" class="btn-gold">Open Invitation</a>
+    </div>
+  </section>
+
+  <!-- 4. SCRATCH CARD -->
+  <section id="scratch"><div class="scratch-frame"><div class="scratch-in">
+    <h2 class="script h">Scratch to Reveal</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="heartClip" clipPathUnits="objectBoundingBox"><path d="M0.5,0.96 C0.1,0.66 0,0.42 0,0.28 C0,0.1 0.12,0 0.27,0 C0.37,0 0.46,0.06 0.5,0.15 C0.54,0.06 0.63,0 0.73,0 C0.88,0 1,0.1 1,0.28 C1,0.42 0.9,0.66 0.5,0.96Z"/></clipPath></svg>
+    <div class="heart-shadow"><div class="card-wrap">
+      <div class="reveal-msg" id="revealMsg"></div>
+      <canvas id="scratchCanvas"></canvas>
+    </div></div>
+    <p class="serif sm">Use your finger or mouse</p>
+  </div></div></section>
+
+  <!-- 3. DETAILS + COUNTDOWN -->
+  <section id="details"><div class="det-frame"><div class="det-in">
+    <h2 class="script h">Save the Date</h2>
+    <p class="cin gold lead" id="dateText2"></p>
+    <div class="count" id="count"></div>
+    <p class="serif" id="venueName"></p>
+    <p class="serif sm" id="venueAddr"></p>
+  </div></div></section>
+
+  <!-- 5. EVENTS -->
+  <section id="events">
+    <h2 class="script h">Wedding Celebrations</h2>
+    <div class="container"><div class="row g-4 justify-content-center" id="eventList"></div></div>
+  </section>
+
+  <!-- 6. GALLERY -->
+  <section id="gallery">
+    <h2 class="script h">Our Moments</h2>
+    <div class="container"><div id="galleryGrid"></div></div>
+  </section>
+
+  <!-- 7. LOCATION -->
+  <section id="location">
+    <h2 class="script h">Venue</h2>
+    <div class="container">
+      <div class="mapbox"><iframe id="map" loading="lazy" title="Wedding venue map"></iframe></div>
+      <a id="dirBtn" class="btn-gold" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </section>
+
+  <!-- 8. RSVP -->
+  <section id="rsvp">
+    <h2 class="script h">RSVP</h2>
+    <div class="container"><div class="rsvp-box">
+      <input id="gName" class="form-control" placeholder="Your name">
+      <input id="gCount" type="number" min="1" value="1" class="form-control" placeholder="Number of guests">
+      <select id="gAttend" class="form-select">
+        <option value="joyfully attending">Joyfully attending</option>
+        <option value="unable to attend">Regretfully unable to attend</option>
+      </select>
+      <button id="waBtn" class="btn-gold">Send RSVP on WhatsApp</button>
+      <p id="rsvpErr" class="serif sm"></p>
+    </div></div>
+  </section>
+
+  <!-- 9. FINAL -->
+  <section class="final" id="final">
+    <div id="petals"></div>
+    <h2 class="script big">Together Forever</h2>
+    <p class="cin gold">A New Beginning</p>
+    <p class="serif">With love, <span id="fGroom"></span> &amp; <span id="fBride"></span></p>
+  </section>
+</main>
+
+<div id="lightbox"><img alt="Gallery preview"><button aria-label="Close">✕</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
